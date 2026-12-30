@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/tegos/travian-elephant-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/tegos/travian-elephant-finder/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/tegos/travian-elephant-finder)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)](package.json)
+[![Node](https://img.shields.io/badge/node-%3E%3D22.12-339933?logo=node.js&logoColor=white)](package.json)
 
 <img src="assets/demo.webp" alt="Travian Elephant Finder demo" width="800"><br/>
 
@@ -89,7 +89,7 @@ Village tiles are skipped automatically (a village can never be an oasis), so th
 
 ## Requirements
 
-- Node.js >=22 (see `.nvmrc` - run `nvm use` if you have nvm)
+- Node.js >=22.12 (see `.nvmrc` - run `nvm use` if you have nvm)
 - A Travian account (use a throwaway/fake one - see the [Disclaimer](#disclaimer))
 
 ## Quickstart
@@ -186,9 +186,9 @@ The `elephant_*.csv` alongside it holds the same data as plain columns (`x, y, d
 
 ## Technologies
 
-- **Node.js** >=22
+- **Node.js** >=22.12
 - **Axios** - HTTP requests
-- **Cheerio** - HTML parsing
+- **parse5** + **domutils** - HTML parsing
 - **cli-progress** - progress bar
 - **dotenv** - environment config
 - **Biome** - linting/formatting

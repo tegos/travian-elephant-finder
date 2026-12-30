@@ -45,3 +45,30 @@ test('handles positive and negative coordinates and empty input', () => {
   assert.equal(travian.parseVillageCoordinates('').size, 0);
   assert.equal(travian.parseVillageCoordinates('nonsense line').size, 0);
 });
+
+test('reads the tile class that marks an oasis, undefined when the tile has none', () => {
+  const html = '<div id="tileDetails" class="oasis oasis-3"><h1>Occupied oasis</h1></div>';
+
+  assert.equal(travian.parseTileClass(html), 'oasis oasis-3');
+  assert.equal(travian.parseTileClass('<div>no tile here</div>'), undefined);
+});
+
+test('parses the guard list of an oasis, skipping rows without an animal', () => {
+  const html = `
+    <div id="tileDetails" class="oasis oasis-1">
+      <table id="troop_info"><tbody>
+        <tr><td><img class="unit u31" src="x.gif"></td><td class="val big">12</td><td class="desc"> Rats </td></tr>
+        <tr><td><img class="unit u40" src="x.gif"></td><td class="val">3</td><td class="desc">Elephants</td></tr>
+        <tr><td colspan="3">none</td></tr>
+      </tbody></table>
+      <table id="troop_info"><tbody>
+        <tr><td><img class="unit u33"></td><td class="val">99</td><td class="desc">Snakes</td></tr>
+      </tbody></table>
+    </div>`;
+
+  assert.deepEqual(travian.parseTroops(html), [
+    { u: 'u31', n: 12, name: 'Rats' },
+    { u: 'u40', n: 3, name: 'Elephants' },
+  ]);
+  assert.deepEqual(travian.parseTroops('<div id="tileDetails" class="landscape"></div>'), []);
+});
