@@ -1,4 +1,3 @@
-const cheerio = require('cheerio');
 const cliProgress = require('cli-progress');
 const config = require('#src/config/index.js');
 const util = require('#src/services/util.js');
@@ -52,11 +51,7 @@ async function main() {
   for (const { x, y } of tiles) {
     try {
       const response = await withRetry(() => travian.viewTileDetails(x, y));
-      const { html } = response.data;
-      const $ = cheerio.load(html);
-
-      const tileDetails = $('#tileDetails');
-      const className = tileDetails.attr('class');
+      const className = travian.parseTileClass(response.data.html);
       if (className.includes('oasis')) {
         oasisPosition.push({ x, y });
         writeJson(config.jsonFile.oasis, oasisPosition);

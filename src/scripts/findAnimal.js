@@ -1,5 +1,4 @@
 const fs = require('node:fs');
-const cheerio = require('cheerio');
 const cliProgress = require('cli-progress');
 const config = require('#src/config/index.js');
 const util = require('#src/services/util.js');
@@ -157,25 +156,14 @@ async function main() {
     try {
       const r = await withRetry(() => travian.viewTileDetails(x, y));
       const html = r.data.html;
-      const $ = cheerio.load(html);
 
-      const table = $('#troop_info').first();
-
-      // Parse the full guard list once: each row is one animal type (icon class + count + name).
-      const troops = [];
+      const troops = travian.parseTroops(html);
       let elephants = 0;
       let totalAnimal = 0;
-      table.find('tr').each((_i, tr) => {
-        const cls = ($(tr).find('img.unit').first().attr('class') || '')
-          .split(/\s+/)
-          .find((c) => /^u\d+$/.test(c));
-        const n = parseInt($(tr).find('.val').text(), 10);
-        const name = $(tr).find('.desc').text().trim();
-        if (!cls || !Number.isFinite(n)) return;
-        troops.push({ u: cls, n, name });
+      for (const { u, n } of troops) {
         totalAnimal += n;
-        if (cls === travian.animals.Elephants) elephants = n;
-      });
+        if (u === travian.animals.Elephants) elephants = n;
+      }
 
       if (elephants > 0) {
         const { distance } = oasisPositions[pos];
@@ -187,8 +175,8 @@ async function main() {
         fs.writeFileSync(htmlFile, buildHtml(results, config.travian.server));
       }
 
-      const tileDetails = $('#tileDetails').first();
-      if (tileDetails.hasClass('oasis-3')) {
+      const tileClasses = (travian.parseTileClass(html) || '').split(/\s+/);
+      if (tileClasses.includes('oasis-3')) {
         occupiedSet.add(posKey({ x, y }));
         writeJson(
           config.jsonFile.oasisOccupied,

@@ -14,12 +14,14 @@
   },
   "dependencies": {
     "axios": "^1.22.0",
-    "cheerio": "^1.2.0",
     "cli-progress": "^3.12.0",
-    "dotenv": "^18.0.10"
+    "domutils": "^4.1.2",
+    "dotenv": "^18.0.10",
+    "parse5": "^8.1.1",
+    "parse5-htmlparser2-tree-adapter": "^8.0.2"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "author": "Mykhavko Ivan",
   "scripts": {
